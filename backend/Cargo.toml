@@ -36,7 +36,7 @@ dotenvy = "0.15"
 rand = "0.8"
 
 # Database (PostgreSQL / Supabase)
-sqlx = { version = "0.7", default-features = false, features = ["macros", "postgres", "runtime-tokio", "tls-rustls", "chrono", "uuid", "json"] }
+sqlx = { version = "0.8", default-features = false, features = ["macros", "postgres", "runtime-tokio", "tls-rustls", "chrono", "uuid", "json"] }
 
 [dev-dependencies]
 reqwest = { version = "0.12", features = ["json"] }
