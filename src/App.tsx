@@ -27,6 +27,7 @@ import {
   getAnnouncements, 
   getPastWinners 
 } from './data/storage';
+import { fetchProblemStatements, fetchAnnouncements, fetchTeamPosts } from './api';
 
 export default function App() {
   // Navigation State
@@ -56,12 +57,26 @@ export default function App() {
 
   // Initial Data Load
   useEffect(() => {
+    // Immediate fallback load from local storage
     setProblemStatements(getProblemStatements());
     setBookmarkedIds(getBookmarks());
     setRegistrations(getRegistrations());
     setTeamPosts(getTeamPosts());
     setAnnouncements(getAnnouncements());
     setPastWinners(getPastWinners());
+
+    // Fetch fresh live data from Rust backend
+    fetchProblemStatements().then((data) => {
+      if (data && data.length > 0) setProblemStatements(data);
+    }).catch(() => {});
+
+    fetchAnnouncements().then((data) => {
+      if (data && data.length > 0) setAnnouncements(data);
+    }).catch(() => {});
+
+    fetchTeamPosts().then((data) => {
+      if (data && data.length > 0) setTeamPosts(data);
+    }).catch(() => {});
   }, []);
 
   // Handle URL hash changes or internal navigations

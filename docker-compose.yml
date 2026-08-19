@@ -1,0 +1,35 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8088:8088"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8088
+      - JWT_SECRET=sih-2026-super-secret-jwt-key
+      - ADMIN_PASSWORD=admin123
+      - UPLOAD_DIR=/app/uploads
+      - DATABASE_URL=postgres://sih_user:sih_secret@postgres:5432/sih2026
+    volumes:
+      - sih_uploads:/app/uploads
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:16-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: sih_user
+      POSTGRES_PASSWORD: sih_secret
+      POSTGRES_DB: sih2026
+    ports:
+      - "5432:5432"
+    volumes:
+      - sih_db_data:/var/lib/postgresql/data
+      - ./backend/migrations/0001_init.sql:/docker-entrypoint-initdb.d/0001_init.sql
+
+volumes:
+  sih_uploads:
+  sih_db_data:

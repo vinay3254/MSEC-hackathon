@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { TeamFinderPost, TeamRole, Gender } from '../types';
 import { addTeamPost } from '../data/storage';
+import { createTeamPost } from '../api';
 
 interface TeamFormationPageProps {
   posts: TeamFinderPost[];
@@ -99,6 +100,7 @@ export const TeamFormationPage: React.FC<TeamFormationPageProps> = ({
       createdAt: 'Just now',
     };
 
+    createTeamPost(newPost).catch(() => {});
     onAddNewPost(newPost);
     setIsCreateModalOpen(false);
 

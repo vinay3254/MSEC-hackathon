@@ -6,3 +6,7 @@ coverage/
 *.log
 .env*
 !.env.example
+target/
+backend/target/
+backend/uploads/
+uploads/

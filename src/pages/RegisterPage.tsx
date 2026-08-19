@@ -22,6 +22,7 @@ import {
 import confetti from 'canvas-confetti';
 import { ProblemStatement, TeamMember, Mentor, TeamRegistration, EditionCategory, Gender, TeamRole } from '../types';
 import { getRegistrationDraft, saveRegistrationDraft, clearRegistrationDraft, saveRegistration } from '../data/storage';
+import { registerTeam } from '../api';
 
 interface RegisterPageProps {
   selectedProblemStatement?: ProblemStatement | null;
@@ -271,7 +272,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
   };
 
   // Final Submit
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!isStep1Valid || !isStep2Valid || !isStep3Valid || !isStep4Valid) {
       alert('Please resolve all validation errors before submitting.');
@@ -304,6 +305,15 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
       score: 88,
       reviewerFeedback: 'Submitted successfully for College Internal Hackathon Scrutiny.',
     };
+
+    try {
+      const apiRes = await registerTeam(newRegistration);
+      if (apiRes.success && apiRes.registration) {
+        newRegistration = apiRes.registration;
+      }
+    } catch {
+      // Local fallback in case server is temporarily unavailable
+    }
 
     saveRegistration(newRegistration);
     clearRegistrationDraft();
